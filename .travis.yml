@@ -1,9 +1,8 @@
 language: python
 os: linux
-dist: xenial
+dist: jammy
 python:
-  - "3.8"
-  - "3.9"
+  - "3.12"
 services:
   - mysql
 env:
@@ -12,6 +11,6 @@ before_script:
   - mysql -u root -e "CREATE USER 'ensembl'@'localhost' IDENTIFIED BY '';"
   - mysql -u root -e "GRANT ALL ON *.* TO 'ensembl'@'localhost';"
 install:
-  - pip install -r requirements-dev.txt
+  - pip install .[dev]
 script:
   - coverage run --source='./src/ensembl' ./src/manage.py test ensembl.production.djcore.tests

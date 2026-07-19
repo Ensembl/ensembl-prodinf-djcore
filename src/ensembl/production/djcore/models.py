@@ -106,9 +106,8 @@ class SpanningForeignKey(models.ForeignKey):
         return super(SpanningForeignKey, self).get_prep_value(value)
 
     def get_cached_value(self, instance, default=NOT_PROVIDED):
-        cache_name = self.get_cache_name()
         try:
-            return instance._state.fields_cache[cache_name]
+            return instance._state.fields_cache[self.cache_name]
         except KeyError:
             if default is NOT_PROVIDED:
                 raise
